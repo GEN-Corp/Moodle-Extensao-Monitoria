@@ -26,6 +26,16 @@ html.gen-theme-dark .secondary-navigation,
 html.gen-theme-dark .secondary-navigation .navigation,
 html.gen-theme-dark .secondary-navigation .moremenu,
 html.gen-theme-dark .secondary-navigation .nav-tabs,
+html.gen-theme-dark .activity-header,
+html.gen-theme-dark .generalbox,
+html.gen-theme-dark .forumpost,
+html.gen-theme-dark .block,
+html.gen-theme-dark .drawer,
+html.gen-theme-dark .drawercontent,
+html.gen-theme-dark .modal-content,
+html.gen-theme-dark .dropdown-menu,
+html.gen-theme-dark .popover,
+html.gen-theme-dark .popover-body,
 html.gen-theme-dark .bg-white,
 html.gen-theme-dark .filter-group,
 html.gen-theme-dark .card,
@@ -34,6 +44,25 @@ html.gen-theme-dark .gen-ext-kpi,
 html.gen-theme-dark .gen-ext-card,
 html.gen-theme-dark .list-group-item {
   background-color: #161b22 !important;
+  color: #e6edf3 !important;
+  border-color: #30363d !important;
+}
+html.gen-theme-dark .activity-header *,
+html.gen-theme-dark .generalbox *,
+html.gen-theme-dark .forumpost *,
+html.gen-theme-dark .courseindex-item,
+html.gen-theme-dark .courseindex-link,
+html.gen-theme-dark .dropdown-item {
+  color: #e6edf3 !important;
+}
+html.gen-theme-dark .dropdown-item:hover,
+html.gen-theme-dark .courseindex-item:hover {
+  background-color: #21262d !important;
+}
+html.gen-theme-dark .table td,
+html.gen-theme-dark .table th,
+html.gen-theme-dark .generaltable td,
+html.gen-theme-dark .generaltable th {
   color: #e6edf3 !important;
   border-color: #30363d !important;
 }
