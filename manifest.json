@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Monitoria Online — Extensão Moodle (GEN Corp)",
+  "version": "1.0.0",
+  "description": "Adiciona a aba Monitoria ao Moodle (IFSP/Padrão) com agendamentos, Meet, chamada, dúvidas anônimas, Firebase e personalização visual.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://ead.cpv.ifsp.edu.br/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://*.firebaseio.com/*",
+    "https://*.firebasedatabase.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Monitoria Online (GEN Corp)"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ead.cpv.ifsp.edu.br/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
