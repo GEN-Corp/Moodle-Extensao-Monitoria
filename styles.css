@@ -83,6 +83,20 @@ html.gen-theme-dark .btn-danger,
 html.gen-theme-dark .badge.text-white {
   color: #ffffff !important;
 }
+html.gen-theme-dark .icons-collapse-expand,
+html.gen-theme-dark .btn-icon,
+html.gen-theme-dark .drawer-toggler .btn,
+html.gen-theme-dark .btn-footer-popover {
+  background-color: #21262d !important;
+  color: #e6edf3 !important;
+  border-color: #30363d !important;
+}
+html.gen-theme-dark .icons-collapse-expand .icon,
+html.gen-theme-dark .btn-icon .icon,
+html.gen-theme-dark .drawer-toggler .icon,
+html.gen-theme-dark .btn-footer-popover .icon {
+  color: #e6edf3 !important;
+}
 html.gen-theme-dark .dropdown-item:hover,
 html.gen-theme-dark .courseindex-item:hover {
   background-color: #21262d !important;
