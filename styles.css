@@ -187,8 +187,17 @@ html.gen-theme-dark .gen-ext-tab-btn.active {
   color: #ffffff !important;
 }
 html.gen-theme-dark .gen-ext-kpi-lbl,
-html.gen-theme-dark .text-muted {
+html.gen-theme-dark .text-muted,
+html.gen-theme-dark .course-info-container .text-muted,
+html.gen-theme-dark .block_myoverview .text-muted,
+html.gen-theme-dark .dashboard-card .text-muted,
+html.gen-theme-dark .categoryname {
   color: #9ca3af !important;
+}
+html.gen-theme-dark .dashboard-card .card-footer {
+  background-color: #161b22 !important;
+  color: #9ca3af !important;
+  border-color: #30363d !important;
 }
 html.gen-theme-dark .bg-light {
   background-color: #21262d !important;
@@ -310,4 +319,27 @@ html.gen-theme-ocean .navbar .nav-link {
   margin-top: 1.25rem;
   padding-top: 0.5rem;
   border-top: 1px solid #e9ecef;
+}
+
+/* Fallback button for Moodle courses without visible secondary-navigation (e.g. format_tiles) */
+#gen-monitoria-fab {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1030;
+  background: var(--gen-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.25rem;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#gen-monitoria-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
 }

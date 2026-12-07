@@ -36,49 +36,16 @@ function getLocalKey(courseId) {
   return `monitoria_course_${courseId}`;
 }
 
-function getSeedData(courseId) {
-  const now = Date.now();
+function getEmptyCourseState(courseId) {
   return {
-    monitors: [
-      { id: 'mon-1', name: 'Ana Monitora', email: 'ana.monitora@ifsp.edu.br', workload: 6, active: true }
-    ],
-    slots: [
-      {
-        id: 'slot-1',
-        title: 'Plantão Sprint 3 — Arquitetura e Dúvidas',
-        monitor: 'Ana Monitora',
-        modality: 'hibrido',
-        location: 'Lab 03 - Campus Capivari',
-        meetUrl: 'https://meet.google.com/gen-corp-ifsp',
-        startTime: new Date(now + 3600 * 1000 * 24).toISOString().slice(0, 16),
-        maxStudents: 10,
-        status: 'open'
-      }
-    ],
+    enabled: false,
+    monitors: [],
+    slots: [],
     bookings: [],
-    tickets: [
-      {
-        id: 't-1',
-        subject: 'Exemplo: Dúvida sobre Arquitetura do Projeto',
-        description: 'Como estruturar a entrega do MVP na Sprint 3?',
-        author: 'Estudante Anônimo',
-        isAnonymous: true,
-        status: 'open',
-        priority: 'medium',
-        createdAt: new Date(now).toLocaleString('pt-BR'),
-        messages: []
-      }
-    ],
-    faqs: [
-      {
-        id: 'faq-1',
-        question: 'Como acessar a sala do Google Meet da monitoria?',
-        answer: 'Na aba Agenda & Agendamentos, clique no botão "Google Meet" do horário reservado 5 minutos antes.',
-        pinned: true
-      }
-    ],
+    tickets: [],
+    faqs: [],
     courseId: String(courseId),
-    updatedAt: now
+    updatedAt: Date.now()
   };
 }
 
@@ -87,12 +54,7 @@ async function handleFirebaseRead(courseId) {
   if (!cfg.dbUrl) {
     const key = getLocalKey(courseId);
     const local = await chrome.storage.local.get([key]);
-    if (!local[key]) {
-      const seed = getSeedData(courseId);
-      await chrome.storage.local.set({ [key]: seed });
-      return { mode: 'local', state: seed };
-    }
-    return { mode: 'local', state: local[key] };
+    return { mode: 'local', state: local[key] || getEmptyCourseState(courseId) };
   }
 
   const endpoint = `${cfg.dbUrl}/monitoria/course_${encodeURIComponent(courseId)}.json`;
@@ -100,16 +62,8 @@ async function handleFirebaseRead(courseId) {
   if (!resp.ok) {
     throw new Error(`Firebase HTTP ${resp.status}`);
   }
-  let state = await resp.json();
-  if (!state) {
-    state = getSeedData(courseId);
-    await fetch(endpoint, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(state)
-    });
-  }
-  return { mode: 'firebase', state };
+  const state = await resp.json();
+  return { mode: 'firebase', state: state || getEmptyCourseState(courseId) };
 }
 
 async function handleFirebaseWrite(courseId, payload) {

@@ -111,34 +111,47 @@
       document.querySelector('.secondary-navigation ul.nav-tabs') ||
       document.querySelector('.secondary-navigation ul.more-nav');
 
-    if (!navList || document.getElementById('gen-monitoria-nav-item')) {
+    if (navList && navList.offsetParent !== null) {
+      if (document.getElementById('gen-monitoria-nav-item')) return;
+
+      const li = document.createElement('li');
+      li.id = 'gen-monitoria-nav-item';
+      li.className = 'nav-item';
+      li.setAttribute('role', 'none');
+
+      const a = document.createElement('a');
+      a.className = 'nav-link';
+      a.href = '#monitoria';
+      a.textContent = 'Monitoria';
+      a.setAttribute('role', 'menuitem');
+      a.addEventListener('click', async (e) => {
+        e.preventDefault();
+        navList.querySelectorAll('.nav-link').forEach((n) => n.classList.remove('active'));
+        a.classList.add('active');
+        await openMonitoriaWorkspace(courseId);
+      });
+
+      li.appendChild(a);
+      const moreItem = navList.querySelector('.dropdownmoremenu');
+      if (moreItem) {
+        navList.insertBefore(li, moreItem);
+      } else {
+        navList.appendChild(li);
+      }
       return;
     }
 
-    const li = document.createElement('li');
-    li.id = 'gen-monitoria-nav-item';
-    li.className = 'nav-item';
-    li.setAttribute('role', 'none');
-
-    const a = document.createElement('a');
-    a.className = 'nav-link';
-    a.href = '#monitoria';
-    a.textContent = 'Monitoria';
-    a.setAttribute('role', 'menuitem');
-    a.addEventListener('click', async (e) => {
-      e.preventDefault();
-      navList.querySelectorAll('.nav-link').forEach((n) => n.classList.remove('active'));
-      a.classList.add('active');
+    // Fallback for course formats without visible secondary-navigation (e.g. format_tiles)
+    if (document.getElementById('gen-monitoria-fab')) return;
+    const fab = document.createElement('button');
+    fab.id = 'gen-monitoria-fab';
+    fab.type = 'button';
+    fab.textContent = 'Monitoria';
+    fab.title = 'Abrir Monitoria Online';
+    fab.addEventListener('click', async () => {
       await openMonitoriaWorkspace(courseId);
     });
-
-    li.appendChild(a);
-    const moreItem = navList.querySelector('.dropdownmoremenu');
-    if (moreItem) {
-      navList.insertBefore(li, moreItem);
-    } else {
-      navList.appendChild(li);
-    }
+    document.body.appendChild(fab);
   }
 
   async function openMonitoriaWorkspace(courseId) {
@@ -186,14 +199,41 @@
     return activeRole === 'teacher' || activeRole === 'monitor';
   }
 
+  function getCourseTitle() {
+    const h = document.querySelector('#page-header h1, .page-header-headings h1');
+    return h ? h.textContent.trim() : 'Disciplina';
+  }
+
+  function isCourseMonitoringEnabled() {
+    if (!appState) return false;
+    return Boolean(appState.enabled) || (appState.monitors || []).some((m) => m.active);
+  }
+
+  function removeCourseEntryPoints() {
+    document.getElementById('gen-monitoria-nav-item')?.remove();
+    document.getElementById('gen-monitoria-fab')?.remove();
+  }
+
+  function syncCourseEntryPoint(courseId) {
+    const enabled = isCourseMonitoringEnabled();
+    if (activeRole !== 'teacher' && !enabled) {
+      removeCourseEntryPoints();
+      closeMonitoriaWorkspace();
+      return;
+    }
+    injectCourseTab(courseId);
+  }
+
   function renderWorkspace(root, courseId) {
     const userName = getMoodleUserName();
-    const state = appState || { monitors: [], slots: [], bookings: [], tickets: [], faqs: [] };
+    const courseTitle = getCourseTitle();
+    const state = appState || { enabled: false, monitors: [], slots: [], bookings: [], tickets: [], faqs: [] };
     state.monitors = state.monitors || [];
     state.slots = state.slots || [];
     state.bookings = state.bookings || [];
     state.tickets = state.tickets || [];
     state.faqs = state.faqs || [];
+    const courseEnabled = isCourseMonitoringEnabled();
 
     const roleLabels = { student: 'Estudante', monitor: 'Monitor', teacher: 'Professor' };
     const statusLabels = {
@@ -452,13 +492,20 @@
     root.innerHTML = `
       <div class="gen-ext-header">
         <div>
-          <h4 class="mb-1">Monitoria Online — Extensão Moodle</h4>
+          <h4 class="mb-1">Monitoria Online — ${esc(courseTitle)}</h4>
           <span class="gen-ext-badge bg-primary text-white">Perfil: ${roleLabels[activeRole]}</span>
           <span class="gen-ext-badge ${syncMode === 'firebase' ? 'bg-success text-white' : 'bg-secondary text-white'}">
             ${syncMode === 'firebase' ? 'Firebase Conectado' : 'Modo Local (Extensão)'}
           </span>
+          <span class="gen-ext-badge ${courseEnabled ? 'bg-info text-white' : 'bg-warning text-dark'}">
+            ${courseEnabled ? 'Monitoria Ativa' : 'Monitoria Desativada'}
+          </span>
         </div>
-        <div>
+        <div class="d-flex gap-2 align-items-center">
+          ${activeRole === 'teacher' ? `
+            <button id="gen-toggle-course" class="btn btn-sm ${courseEnabled ? 'btn-outline-danger' : 'btn-success'}">
+              ${courseEnabled ? 'Desativar na Disciplina' : 'Ativar na Disciplina'}
+            </button>` : ''}
           <button id="gen-back-course" class="btn btn-sm btn-outline-secondary">Voltar ao Curso</button>
         </div>
       </div>
@@ -474,6 +521,12 @@
 
   function bindEvents(root, courseId, userName) {
     root.querySelector('#gen-back-course')?.addEventListener('click', closeMonitoriaWorkspace);
+
+    root.querySelector('#gen-toggle-course')?.addEventListener('click', async () => {
+      appState.enabled = !isCourseMonitoringEnabled();
+      await saveCourseState(courseId);
+      renderWorkspace(root, courseId);
+    });
 
     root.querySelectorAll('.gen-ext-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -643,21 +696,24 @@
     if (prefs.activeRole) activeRole = prefs.activeRole;
     if (prefs.customUserName) customUserName = prefs.customUserName;
 
+    const courseId = getCourseId();
+    if (courseId) {
+      await loadCourseState(courseId);
+      syncCourseEntryPoint(courseId);
+    }
+
     chrome.storage.onChanged.addListener((changes) => {
       if (changes.moodleTheme) applyTheme(changes.moodleTheme.newValue);
       if (changes.customUserName) customUserName = changes.customUserName.newValue || '';
       if (changes.activeRole) {
         activeRole = changes.activeRole.newValue;
-        const root = document.getElementById('gen-monitoria-root');
-        const cid = getCourseId();
-        if (root && root.style.display === 'block' && cid) renderWorkspace(root, cid);
+        if (courseId) {
+          syncCourseEntryPoint(courseId);
+          const root = document.getElementById('gen-monitoria-root');
+          if (root && root.style.display === 'block') renderWorkspace(root, courseId);
+        }
       }
     });
-
-    const courseId = getCourseId();
-    if (courseId) {
-      injectCourseTab(courseId);
-    }
   }
 
   init();
