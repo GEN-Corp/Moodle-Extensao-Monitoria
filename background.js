@@ -21,10 +21,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return false;
 });
 
+const DEFAULT_FIREBASE_DB_URL = 'https://monitoria-online-c177c-default-rtdb.firebaseio.com';
+
 async function getFirebaseConfig() {
   const res = await chrome.storage.sync.get(['firebaseDbUrl', 'firebaseApiKey']);
+  const customUrl = (res.firebaseDbUrl || '').trim().replace(/\/+$/, '');
   return {
-    dbUrl: (res.firebaseDbUrl || '').trim().replace(/\/+$/, ''),
+    dbUrl: customUrl || DEFAULT_FIREBASE_DB_URL,
     apiKey: (res.firebaseApiKey || '').trim(),
   };
 }
