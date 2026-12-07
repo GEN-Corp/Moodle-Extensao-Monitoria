@@ -89,7 +89,10 @@ html.gen-theme-dark .drawer-toggler .btn,
 html.gen-theme-dark .btn-footer-popover,
 html.gen-theme-dark .close,
 html.gen-theme-dark .closebutton,
+html.gen-theme-dark .closesectionbtn,
+html.gen-theme-dark [data-action="closesection"],
 html.gen-theme-dark .format-tiles .close,
+html.gen-theme-dark .format-tiles .closesectionbtn,
 html.gen-theme-dark .btn-light,
 html.gen-theme-dark .btn-outline-secondary,
 html.gen-theme-dark .completion-info .btn,
@@ -109,7 +112,10 @@ html.gen-theme-dark .icons-collapse-expand .icon,
 html.gen-theme-dark .btn-icon .icon,
 html.gen-theme-dark .drawer-toggler .icon,
 html.gen-theme-dark .btn-footer-popover .icon,
-html.gen-theme-dark .close .icon {
+html.gen-theme-dark .close .icon,
+html.gen-theme-dark .closesectionbtn .icon,
+html.gen-theme-dark .closesectionbtn i,
+html.gen-theme-dark [data-action="closesection"] i {
   color: #e6edf3 !important;
 }
 html.gen-theme-dark .alert-info,
