@@ -41,7 +41,12 @@ html.gen-theme-dark .filter-group,
 html.gen-theme-dark .tile,
 html.gen-theme-dark .tile-bg,
 html.gen-theme-dark .tile-top,
+html.gen-theme-dark .tile-content,
 html.gen-theme-dark ul.tiles li.tile,
+html.gen-theme-dark ul.tiles .subtiles,
+html.gen-theme-dark .format-tiles .section,
+html.gen-theme-dark .format-tiles .moveablesection,
+html.gen-theme-dark .course-content li.section,
 html.gen-theme-dark .coursebox,
 html.gen-theme-dark .card,
 html.gen-theme-dark .gen-ext-header,
@@ -54,6 +59,8 @@ html.gen-theme-dark .list-group-item {
 }
 html.gen-theme-dark .tile *,
 html.gen-theme-dark .tile-text,
+html.gen-theme-dark .format-tiles .section *,
+html.gen-theme-dark .course-content li.section *,
 html.gen-theme-dark .coursebox *,
 html.gen-theme-dark .activity-header *,
 html.gen-theme-dark .generalbox *,
@@ -63,16 +70,42 @@ html.gen-theme-dark .courseindex-link,
 html.gen-theme-dark .dropdown-item {
   color: #e6edf3 !important;
 }
+html.gen-theme-dark a,
+html.gen-theme-dark .format-tiles .section a,
+html.gen-theme-dark .course-content li.section a {
+  color: #58a6ff !important;
+}
+html.gen-theme-dark .navbar a,
+html.gen-theme-dark .navbar .nav-link,
+html.gen-theme-dark .btn-primary,
+html.gen-theme-dark .btn-success,
+html.gen-theme-dark .btn-danger,
+html.gen-theme-dark .badge.text-white {
+  color: #ffffff !important;
+}
 html.gen-theme-dark .dropdown-item:hover,
 html.gen-theme-dark .courseindex-item:hover {
   background-color: #21262d !important;
 }
+html.gen-theme-dark .table tbody tr,
+html.gen-theme-dark .table-striped tbody tr:nth-of-type(odd),
+html.gen-theme-dark .generaltable tbody tr:nth-of-type(odd),
 html.gen-theme-dark .table td,
 html.gen-theme-dark .table th,
 html.gen-theme-dark .generaltable td,
 html.gen-theme-dark .generaltable th {
+  background-color: #161b22 !important;
   color: #e6edf3 !important;
   border-color: #30363d !important;
+}
+html.gen-theme-dark .table-striped tbody tr:nth-of-type(even),
+html.gen-theme-dark .generaltable tbody tr:nth-of-type(even) {
+  background-color: #1c2128 !important;
+}
+html.gen-theme-dark td.submissionstatussubmitted,
+html.gen-theme-dark td.earlysubmission {
+  background-color: #143d24 !important;
+  color: #b7f5cd !important;
 }
 html.gen-theme-dark .page-link {
   background-color: #21262d !important;
