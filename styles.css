@@ -18,12 +18,47 @@ html.gen-theme-ifsp .navbar .nav-link {
 
 html.gen-theme-dark body,
 html.gen-theme-dark #page,
+html.gen-theme-dark #page-wrapper,
 html.gen-theme-dark #region-main,
+html.gen-theme-dark .main-inner,
+html.gen-theme-dark #page-header,
+html.gen-theme-dark .secondary-navigation,
 html.gen-theme-dark .card,
-html.gen-theme-dark .gen-ext-card {
+html.gen-theme-dark .gen-ext-header,
+html.gen-theme-dark .gen-ext-kpi,
+html.gen-theme-dark .gen-ext-card,
+html.gen-theme-dark .list-group-item {
   background-color: #161b22 !important;
   color: #e6edf3 !important;
   border-color: #30363d !important;
+}
+html.gen-theme-dark .gen-ext-kpi,
+html.gen-theme-dark .gen-ext-header,
+html.gen-theme-dark .gen-ext-card {
+  background-color: #1c2128 !important;
+}
+html.gen-theme-dark h1,
+html.gen-theme-dark h2,
+html.gen-theme-dark h3,
+html.gen-theme-dark h4,
+html.gen-theme-dark h5,
+html.gen-theme-dark h6,
+html.gen-theme-dark .secondary-navigation .nav-link {
+  color: #e6edf3 !important;
+}
+html.gen-theme-dark .gen-ext-tab-btn {
+  color: #c9d1d9 !important;
+}
+html.gen-theme-dark .gen-ext-tab-btn.active {
+  color: #ffffff !important;
+}
+html.gen-theme-dark .gen-ext-kpi-lbl,
+html.gen-theme-dark .text-muted {
+  color: #9ca3af !important;
+}
+html.gen-theme-dark .bg-light {
+  background-color: #21262d !important;
+  color: #e6edf3 !important;
 }
 html.gen-theme-dark .table {
   color: #e6edf3 !important;
