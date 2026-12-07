@@ -23,6 +23,11 @@ html.gen-theme-dark #region-main,
 html.gen-theme-dark .main-inner,
 html.gen-theme-dark #page-header,
 html.gen-theme-dark .secondary-navigation,
+html.gen-theme-dark .secondary-navigation .navigation,
+html.gen-theme-dark .secondary-navigation .moremenu,
+html.gen-theme-dark .secondary-navigation .nav-tabs,
+html.gen-theme-dark .bg-white,
+html.gen-theme-dark .filter-group,
 html.gen-theme-dark .card,
 html.gen-theme-dark .gen-ext-header,
 html.gen-theme-dark .gen-ext-kpi,
@@ -31,6 +36,16 @@ html.gen-theme-dark .list-group-item {
   background-color: #161b22 !important;
   color: #e6edf3 !important;
   border-color: #30363d !important;
+}
+html.gen-theme-dark .page-link {
+  background-color: #21262d !important;
+  color: #e6edf3 !important;
+  border-color: #30363d !important;
+}
+html.gen-theme-dark .page-item.active .page-link {
+  background-color: var(--gen-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--gen-accent) !important;
 }
 html.gen-theme-dark .gen-ext-kpi,
 html.gen-theme-dark .gen-ext-header,
