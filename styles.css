@@ -58,6 +58,10 @@ html.gen-theme-dark h3,
 html.gen-theme-dark h4,
 html.gen-theme-dark h5,
 html.gen-theme-dark h6,
+html.gen-theme-dark .sectionname,
+html.gen-theme-dark .sectionname a,
+html.gen-theme-dark .course-section-header,
+html.gen-theme-dark .course-section-header h3,
 html.gen-theme-dark .secondary-navigation .nav-link {
   color: #e6edf3 !important;
 }
