@@ -86,16 +86,41 @@ html.gen-theme-dark .badge.text-white {
 html.gen-theme-dark .icons-collapse-expand,
 html.gen-theme-dark .btn-icon,
 html.gen-theme-dark .drawer-toggler .btn,
-html.gen-theme-dark .btn-footer-popover {
+html.gen-theme-dark .btn-footer-popover,
+html.gen-theme-dark .close,
+html.gen-theme-dark .closebutton,
+html.gen-theme-dark .format-tiles .close,
+html.gen-theme-dark .btn-light,
+html.gen-theme-dark .btn-outline-secondary,
+html.gen-theme-dark .completion-info .btn,
+html.gen-theme-dark [data-action="toggle-manual-completion"] {
   background-color: #21262d !important;
   color: #e6edf3 !important;
   border-color: #30363d !important;
 }
+html.gen-theme-dark .btn-success,
+html.gen-theme-dark .btn-outline-success.active,
+html.gen-theme-dark [data-action="toggle-manual-completion"].btn-success {
+  background-color: #143d24 !important;
+  color: #b7f5cd !important;
+  border-color: #2ea043 !important;
+}
 html.gen-theme-dark .icons-collapse-expand .icon,
 html.gen-theme-dark .btn-icon .icon,
 html.gen-theme-dark .drawer-toggler .icon,
-html.gen-theme-dark .btn-footer-popover .icon {
+html.gen-theme-dark .btn-footer-popover .icon,
+html.gen-theme-dark .close .icon {
   color: #e6edf3 !important;
+}
+html.gen-theme-dark .alert-info,
+html.gen-theme-dark .alert-secondary {
+  background-color: #1c2d3d !important;
+  color: #e6edf3 !important;
+  border-color: #30363d !important;
+}
+html.gen-theme-dark input::placeholder,
+html.gen-theme-dark textarea::placeholder {
+  color: #8b949e !important;
 }
 html.gen-theme-dark .dropdown-item:hover,
 html.gen-theme-dark .courseindex-item:hover {
