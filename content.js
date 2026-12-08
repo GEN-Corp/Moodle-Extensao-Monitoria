@@ -36,16 +36,26 @@
   }
 
   function getCourseId() {
+    const path = window.location.pathname;
+    if (path.startsWith('/my') || path.startsWith('/login')) {
+      return null;
+    }
+
     const params = new URLSearchParams(window.location.search);
-    if (params.get('id') && window.location.pathname.includes('/course/')) {
-      return params.get('id');
+    if (params.get('id') && path.includes('/course/')) {
+      const id = params.get('id');
+      return id !== '1' ? id : null;
     }
     if (params.get('courseid')) {
-      return params.get('courseid');
+      const id = params.get('courseid');
+      return id !== '1' ? id : null;
     }
     const bodyClasses = document.body.className || '';
     const match = bodyClasses.match(/course-(\d+)/);
-    return match ? match[1] : null;
+    if (match && match[1] !== '1') {
+      return match[1];
+    }
+    return null;
   }
 
   let customUserName = '';
