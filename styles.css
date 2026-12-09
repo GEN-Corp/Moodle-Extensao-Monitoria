@@ -194,6 +194,27 @@ html.gen-theme-dark .dashboard-card .text-muted,
 html.gen-theme-dark .categoryname {
   color: #9ca3af !important;
 }
+html.gen-theme-dark .login-container,
+html.gen-theme-dark .login-wrapper,
+html.gen-theme-dark .loginbox,
+html.gen-theme-dark .login-form {
+  background-color: #1c2128 !important;
+  color: #e6edf3 !important;
+  border-color: #30363d !important;
+}
+html.gen-theme-dark .login-container *,
+html.gen-theme-dark .loginbox * {
+  color: #e6edf3 !important;
+}
+html.gen-theme-dark .login-container a {
+  color: #58a6ff !important;
+}
+html.gen-theme-dark .login-logo,
+html.gen-theme-dark #loginlogo {
+  background-color: #ffffff !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+}
 html.gen-theme-dark .dashboard-card .card-footer {
   background-color: #161b22 !important;
   color: #9ca3af !important;
