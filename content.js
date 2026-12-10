@@ -59,6 +59,60 @@
   }
 
   let customUserName = '';
+  let detectedUserEmail = '';
+
+  function detectMoodleTeacherInDom() {
+    return Boolean(
+      document.querySelector('input[name="setmode"], .editmode-switch-form') ||
+      document.querySelector('.secondary-navigation a[href*="/course/edit.php"]') ||
+      document.querySelector('.secondary-navigation a[href*="/report/"]') ||
+      document.querySelector('.secondary-navigation a[href*="/course/admin.php"]')
+    );
+  }
+
+  async function fetchCurrentMoodleEmail() {
+    const profileLink =
+      document.querySelector('#user-menu-toggle a[href*="user/profile.php"]') ||
+      document.querySelector('.usermenu a[href*="user/profile.php"]') ||
+      document.querySelector('a[href*="/user/profile.php"]');
+    if (!profileLink || !profileLink.href) return '';
+
+    const cacheKey = `gen_email_${window.location.origin}_${getMoodleUserName()}`;
+    try {
+      const cached = await chrome.storage.local.get([cacheKey]);
+      if (cached[cacheKey]) return cached[cacheKey];
+
+      const resp = await fetch(profileLink.href, { credentials: 'same-origin' });
+      if (!resp.ok) return '';
+      const html = await resp.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const mailEl = doc.querySelector('a[href^="mailto:"]');
+      if (mailEl) {
+        const email = mailEl.textContent.trim().toLowerCase();
+        if (email.includes('@')) {
+          await chrome.storage.local.set({ [cacheKey]: email });
+          return email;
+        }
+      }
+    } catch (_) {
+      // Ignore network errors and keep student role fallback.
+    }
+    return '';
+  }
+
+  function resolveEffectiveRole() {
+    if (detectMoodleTeacherInDom()) {
+      return 'teacher';
+    }
+    const email = (detectedUserEmail || '').toLowerCase().trim();
+    if (email && appState && Array.isArray(appState.monitors)) {
+      const isMonitor = appState.monitors.some(
+        (m) => m.active && (m.email || '').toLowerCase().trim() === email
+      );
+      if (isMonitor) return 'monitor';
+    }
+    return 'student';
+  }
 
   function getMoodleUserName() {
     if (customUserName) return customUserName;
@@ -701,28 +755,22 @@
   }
 
   async function init() {
-    const prefs = await chrome.storage.sync.get(['moodleTheme', 'activeRole', 'customUserName']);
+    const prefs = await chrome.storage.sync.get(['moodleTheme', 'customUserName']);
     if (prefs.moodleTheme) applyTheme(prefs.moodleTheme);
-    if (prefs.activeRole) activeRole = prefs.activeRole;
     if (prefs.customUserName) customUserName = prefs.customUserName;
 
     const courseId = getCourseId();
     if (courseId) {
+      detectedUserEmail = await fetchCurrentMoodleEmail();
       await loadCourseState(courseId);
+      activeRole = resolveEffectiveRole();
+      await chrome.storage.local.set({ detectedRole: activeRole, detectedEmail: detectedUserEmail });
       syncCourseEntryPoint(courseId);
     }
 
     chrome.storage.onChanged.addListener((changes) => {
       if (changes.moodleTheme) applyTheme(changes.moodleTheme.newValue);
       if (changes.customUserName) customUserName = changes.customUserName.newValue || '';
-      if (changes.activeRole) {
-        activeRole = changes.activeRole.newValue;
-        if (courseId) {
-          syncCourseEntryPoint(courseId);
-          const root = document.getElementById('gen-monitoria-root');
-          if (root && root.style.display === 'block') renderWorkspace(root, courseId);
-        }
-      }
     });
   }
 
