@@ -11,8 +11,23 @@ html.gen-theme-ifsp .navbar.fixed-top,
 html.gen-theme-ifsp nav.navbar {
   background: linear-gradient(90deg, #0b5e2e 0%, #198754 100%) !important;
 }
-html.gen-theme-ifsp .navbar a,
+html.gen-theme-ifsp .navbar a:not(.dropdown-item),
 html.gen-theme-ifsp .navbar .nav-link {
+  color: #ffffff !important;
+}
+html.gen-theme-ifsp .navbar .dropdown-menu a,
+html.gen-theme-ifsp .navbar .dropdown-item {
+  color: #1f2328 !important;
+}
+html.gen-theme-ifsp .navbar .dropdown-item:hover,
+html.gen-theme-ifsp .navbar .dropdown-item:focus {
+  color: #ffffff !important;
+}
+html.gen-theme-ifsp .navbar .nav-link:hover,
+html.gen-theme-ifsp .navbar .nav-link:focus,
+html.gen-theme-ocean .navbar .nav-link:hover,
+html.gen-theme-ocean .navbar .nav-link:focus {
+  background-color: rgba(255, 255, 255, 0.14) !important;
   color: #ffffff !important;
 }
 
@@ -254,8 +269,16 @@ html.gen-theme-ocean .navbar.fixed-top,
 html.gen-theme-ocean nav.navbar {
   background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 100%) !important;
 }
-html.gen-theme-ocean .navbar a,
+html.gen-theme-ocean .navbar a:not(.dropdown-item),
 html.gen-theme-ocean .navbar .nav-link {
+  color: #ffffff !important;
+}
+html.gen-theme-ocean .navbar .dropdown-menu a,
+html.gen-theme-ocean .navbar .dropdown-item {
+  color: #1f2328 !important;
+}
+html.gen-theme-ocean .navbar .dropdown-item:hover,
+html.gen-theme-ocean .navbar .dropdown-item:focus {
   color: #ffffff !important;
 }
 
