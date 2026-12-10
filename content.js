@@ -62,12 +62,17 @@
   let detectedUserEmail = '';
 
   function detectMoodleTeacherInDom() {
-    return Boolean(
-      document.querySelector('input[name="setmode"], .editmode-switch-form') ||
+    const inCourse = window.location.pathname.includes('/course/');
+    const hasCourseEditMode = inCourse && Boolean(document.querySelector('input[name="setmode"], .editmode-switch-form'));
+    const hasTeacherNav = Boolean(
       document.querySelector('.secondary-navigation a[href*="/course/edit.php"]') ||
-      document.querySelector('.secondary-navigation a[href*="/report/"]') ||
-      document.querySelector('.secondary-navigation a[href*="/course/admin.php"]')
+      document.querySelector('.secondary-navigation a[href*="/course/admin.php"]') ||
+      document.querySelector('.secondary-navigation a[href*="/backup/"]') ||
+      document.querySelector('.secondary-navigation a[href*="/question/edit.php"]') ||
+      document.querySelector('.secondary-navigation a[href*="/report/outline/"]') ||
+      document.querySelector('.secondary-navigation a[href*="/report/log/"]')
     );
+    return hasCourseEditMode || hasTeacherNav;
   }
 
   async function fetchCurrentMoodleEmail() {

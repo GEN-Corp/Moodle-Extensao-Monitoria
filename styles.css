@@ -129,6 +129,12 @@ html.gen-theme-dark input::placeholder,
 html.gen-theme-dark textarea::placeholder {
   color: #8b949e !important;
 }
+html.gen-theme-dark .secondary-navigation .nav-link:hover,
+html.gen-theme-dark .secondary-navigation .nav-link:focus,
+html.gen-theme-dark .secondary-navigation .nav-link.active {
+  background-color: #21262d !important;
+  color: #ffffff !important;
+}
 html.gen-theme-dark .dropdown-item:hover,
 html.gen-theme-dark .courseindex-item:hover {
   background-color: #21262d !important;
