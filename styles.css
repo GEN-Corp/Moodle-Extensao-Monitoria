@@ -129,6 +129,12 @@ html.gen-theme-dark input::placeholder,
 html.gen-theme-dark textarea::placeholder {
   color: #8b949e !important;
 }
+html.gen-theme-dark .navbar .nav-link:hover,
+html.gen-theme-dark .navbar .nav-link:focus,
+html.gen-theme-dark .navbar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
 html.gen-theme-dark .secondary-navigation .nav-link:hover,
 html.gen-theme-dark .secondary-navigation .nav-link:focus,
 html.gen-theme-dark .secondary-navigation .nav-link.active {
