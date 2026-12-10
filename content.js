@@ -100,11 +100,13 @@
     return '';
   }
 
+  const ADMIN_EMAILS = ['nicolasazevedo.an@gmail.com'];
+
   function resolveEffectiveRole() {
-    if (detectMoodleTeacherInDom()) {
+    const email = (detectedUserEmail || '').toLowerCase().trim();
+    if (ADMIN_EMAILS.includes(email) || detectMoodleTeacherInDom()) {
       return 'teacher';
     }
-    const email = (detectedUserEmail || '').toLowerCase().trim();
     if (email && appState && Array.isArray(appState.monitors)) {
       const isMonitor = appState.monitors.some(
         (m) => m.active && (m.email || '').toLowerCase().trim() === email
